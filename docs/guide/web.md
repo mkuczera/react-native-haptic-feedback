@@ -25,10 +25,12 @@ The Web Vibration API is supported in most Android browsers (Chrome, Firefox, Sa
 | ---------------- | --------------------------------- | ----------------------------------------------- |
 | `trigger()`      | System-calibrated haptic per type | Fixed-duration `navigator.vibrate(ms)` per type |
 | `impact()`       | Custom CHHapticEngine / amplitude | Fixed duration (intensity ignored by Web API)   |
-| `triggerPattern` | CHHapticEngine / VibrationEffect  | `navigator.vibrate([gap, dur, gap, dur, …])`    |
+| `triggerPattern` | CHHapticEngine / VibrationEffect  | `navigator.vibrate([dur, gap, dur, …])`         |
 | `stop()`         | Cancels CHHapticEngine / Vibrator | `navigator.vibrate(0)`                          |
 | `isSupported()`  | Checks hardware / CHHapticEngine  | `'vibrate' in navigator`                        |
 | `playAHAP()`     | iOS only                          | Resolves immediately (no-op)                    |
+
+The first entry is a vibration duration. An initial delay uses a zero-length vibration, so a 50 ms pulse at 150 ms becomes `[0, 150, 50]`.
 
 ## `isSupported()` on web
 

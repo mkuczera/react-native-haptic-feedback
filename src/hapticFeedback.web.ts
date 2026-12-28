@@ -93,7 +93,13 @@ const RNHapticFeedback = {
     for (const evt of sorted) {
       const gap = Math.max(0, evt.time - prevEnd);
       const duration = evt.duration ?? 50;
-      pattern.push(gap, duration);
+      // Web patterns start with a vibration, even when the first event is delayed.
+      if (pattern.length > 0) {
+        pattern.push(gap);
+      } else if (gap > 0) {
+        pattern.push(0, gap);
+      }
+      pattern.push(duration);
       prevEnd = evt.time + duration;
     }
     vibrate(pattern);
